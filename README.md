@@ -2,6 +2,10 @@
 
 A Python desktop application for exploring integer ranges using Tkinter. It demonstrates input validation, basic algorithms and separation of application logic from the user interface.
 
+## Screenshot
+
+![Number Range Analyzer showing primes between 1 and 30](docs/screenshot.png)
+
 ## Features
 
 - List all integers in an inclusive range.
