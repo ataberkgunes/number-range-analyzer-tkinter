@@ -1,88 +1,56 @@
-# Number Range Analyzer (Python – Tkinter)
+# Number Range Analyzer
 
-This project is a **GUI-based number analysis tool** developed using **Python** and the **Tkinter** library.  
-It allows users to analyze numbers within a given range and perform various mathematical operations through an intuitive graphical interface.
-
----
-
-## Project Overview
-
-The application takes a **start** and **end** number from the user and provides different analyses such as listing numbers, finding divisible numbers, and identifying prime numbers.  
-It is designed as a practical project to demonstrate **GUI programming**, **user input validation**, and **basic algorithmic logic** in Python.
-
----
+A Python desktop application for exploring integer ranges using Tkinter. It demonstrates input validation, basic algorithms and separation of application logic from the user interface.
 
 ## Features
 
-- List all numbers between a given range
-- Find numbers divisible by:
-  - 2
-  - 3
-  - 4
-  - 5
-  - 9
-- List prime numbers within the range
-- Display:
-  - Listed numbers
-  - Total count of numbers
-  - Sum of numbers
-  - Last performed operation
-- Error handling with message dialogs
-- Reset (clear all) functionality
-- Scrollable result area
+- List all integers in an inclusive range.
+- Find numbers divisible by 2, 3, 4, 5 or 9.
+- Identify prime numbers, excluding values below 2.
+- Display matching numbers, their count, sum and selected operation.
+- Scrollable, read-only results and input validation.
+- English interface, reset action and keyboard shortcuts.
 
----
+The range is limited to 10,000 integers, with endpoints between -1,000,000,000 and 1,000,000,000, to keep the desktop interface responsive. Divisibility uses a stepped range instead of scanning all numbers. The primality test checks odd divisors only up to the integer square root.
 
-## Technologies Used
+## Run locally
 
-- **Python**
-- **Tkinter (GUI library)**
-
----
-
-## How to Run
-
-### Requirements
-- Python 3.x
-
-### Run the Application
-
-1. Download or clone the repository.
-2. Open a terminal/command prompt in the project directory.
-3. Run the following command:
+Requires Python 3.10 or newer with Tkinter installed. On Debian/Ubuntu, install `python3-tk` if Tkinter is missing.
 
 ```bash
-python donusturucuv1.py
+git clone https://github.com/ataberkgunes/number-range-analyzer-tkinter.git
+cd number-range-analyzer-tkinter
+python number_range_analyzer.py
 ```
 
----
+Use `python3` instead of `python` if required by your system.
 
-## User Inputs
+## Example
 
-- **Başlangıç Sayısı:** Start of the number range
-- **Bitiş Sayısı:** End of the number range
+For the range 1 to 10, selecting Prime numbers returns 2, 3, 5 and 7, with count 4 and sum 17.
 
----
+Press Enter to list all numbers, or Escape to reset.
 
-## Buttons and Operations
+## Tests
 
-- **2'ye / 3'e / 4'e / 5'e / 9'a Bölünenler:** Lists numbers divisible by the selected value
-- **Asal Sayıları Listele:** Lists all prime numbers in the range
-- **Aradaki Sayıları Listele:** Lists all numbers in the range
-- **Sıfırla:** Clears all inputs and outputs
+```bash
+python -m unittest discover -s tests -v
+```
 
----
+Tests cover inclusive ranges, negative numbers, divisibility, primality, invalid input and range limits. GitHub Actions runs them on Windows and Linux.
 
-## Notes
+## Project structure
 
-- The application validates user input to prevent invalid ranges and non-numeric values.
-- Message boxes are used for error feedback.
-- The project focuses on clarity and educational value rather than advanced optimizations.
-
----
+```text
+number_range_analyzer.py   Tkinter interface
+number_analysis.py         Number-range operations
+tests/                     Unit tests
+```
 
 ## Author
 
-**Ataberk Güneş**
+Ataberk Güneş
 
+## License
 
+MIT — see [LICENSE](LICENSE).
